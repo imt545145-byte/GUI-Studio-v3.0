@@ -1,0 +1,8 @@
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<AnchorPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" prefHeight="300.0" prefWidth="420.0" style="-fx-background-color: #f0f4f8;">
+ <children>
+  <Label layoutX="24.0" layoutY="20.0" text="Contact form"/>
+  <TextField layoutX="24.0" layoutY="60.0" prefWidth="360.0" promptText="Full name"/>
+  <TextArea layoutX="24.0" layoutY="100.0" prefHeight="110.0" prefWidth="360.0" promptText="Message"/>
+  <Button layoutX="24.0" layoutY="230.0" prefHeight="36.0" prefWidth="120.0" text="Send" style="-fx-background-color: #16a34a; -fx-text-fill: white;"/>
+ </children></AnchorPane>

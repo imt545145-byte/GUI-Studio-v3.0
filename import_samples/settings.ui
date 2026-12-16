@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0"><class>Dialog</class>
+<widget class="QDialog" name="Dialog">
+ <property name="geometry"><rect><x>0</x><y>0</y><width>420</width><height>340</height></rect></property>
+ <property name="windowTitle"><string>Preferences</string></property>
+ <widget class="QLabel" name="title"><property name="geometry"><rect><x>20</x><y>14</y><width>380</width><height>30</height></rect></property><property name="text"><string>Preferences</string></property></widget>
+ <widget class="QWidget" name="formHost"><property name="geometry"><rect><x>20</x><y>56</y><width>380</width><height>200</height></rect></property>
+  <layout class="QVBoxLayout" name="v">
+   <item><widget class="QLineEdit" name="name"><property name="placeholderText"><string>Your name</string></property></widget></item>
+   <item><widget class="QComboBox" name="theme"><item><property name="text"><string>Light</string></property></item><item><property name="text"><string>Dark</string></property></item></widget></item>
+   <item><widget class="QCheckBox" name="notify"><property name="text"><string>Enable notifications</string></property><property name="checked"><bool>true</bool></property></widget></item>
+   <item><widget class="QSlider" name="vol"><property name="orientation"><enum>Qt::Horizontal</enum></property></widget></item>
+  </layout></widget>
+ <widget class="QPushButton" name="ok"><property name="geometry"><rect><x>300</x><y>284</y><width>100</width><height>34</height></rect></property><property name="text"><string>Save</string></property>
+  <property name="styleSheet"><string notr="true">background-color: rgb(34, 197, 94); color: white;</string></property></widget>
+</widget></ui>

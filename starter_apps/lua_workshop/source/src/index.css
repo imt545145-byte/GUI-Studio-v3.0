@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply text-white overflow-hidden select-none;
+    font-family: 'Inter', sans-serif;
+    background: #070b14;
+  }
+}
+
+/* ── Scrollbar ── */
+.lua-scrollbar::-webkit-scrollbar        { width: 6px; height: 6px; }
+.lua-scrollbar::-webkit-scrollbar-track  { background: #02050e; border-radius: 8px; }
+.lua-scrollbar::-webkit-scrollbar-thumb  { background: #0044bb; border-radius: 8px; }
+.lua-scrollbar::-webkit-scrollbar-thumb:hover { background: #0066ff; }
+
+/* ── Editor placeholder ── */
+textarea::placeholder { color: #334466; font-family: 'Fira Code', monospace; }
+
+/* ── Neon glow helpers ── */
+.glow-text  { text-shadow: 0 0 12px rgba(0, 102, 255, 0.9); }
+.sci-fi-border {
+  box-shadow:
+    0 0 20px rgba(0, 85, 255, 0.3),
+    inset 0 0 10px rgba(0, 85, 255, 0.07);
+}
+
+/* ── Toast slide-in animation ── */
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}

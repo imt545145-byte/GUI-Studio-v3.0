@@ -1,0 +1,19 @@
+GUI Studio v2.4 - final verification
+
+Project tested: /home/ubuntu/upload/111.guistudio
+
+Verified:
+- All 8 JavaScript scripts were injected into the generated HTML.
+- Music1 startup script executed without JavaScript errors.
+- Music, Play and Pause controls changed state correctly in QWebEngine.
+- With desktopBridge present but without scanMedia, Music1 correctly called native.scanMedia.
+- The real NativeBridge scanMedia converted a WAV test file to MP3 and returned a local HTTP URL.
+- The panel toggle cycle works: pressing '-' hides Frame 22, pressing TextLabel 12 shows Frame 22.
+- A user LocalScript on a '-' button is no longer intercepted as a window-minimize command.
+- PyInstaller build completed successfully; generated bundle size was about 912 MB.
+- Built executable started without Python import/runtime errors.
+
+Important:
+- Music1 uses the folder path configured in the user's script.
+- C:\\Users\\zaz80\\Music\\99 is valid on that exact Windows account if the folder exists.
+- For another Windows user, replace zaz80 with that account name or use a user-independent path.

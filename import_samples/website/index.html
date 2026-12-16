@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Acme Studio — Home</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f4f6fb;color:#0f172a}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:linear-gradient(90deg,#0f172a,#1e3a8a);color:#fff}
+.logo{font-size:24px;font-weight:700;letter-spacing:.5px}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:28px;font-size:15px}
+.cta{background:#22c55e;color:#fff;border:0;padding:10px 22px;border-radius:999px;font-weight:600;font-size:15px}
+.hero{height:380px;background:url(hero.jpg) center/cover;color:#fff;padding:90px 48px;position:relative}
+.hero h1{font-size:54px;max-width:640px;line-height:1.1}
+.hero p{margin-top:18px;font-size:19px;max-width:520px;color:#e2e8f0}
+.grid{display:flex;gap:28px;padding:48px}
+.card{flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.card .b{padding:18px}.card h3{font-size:20px}.card p{margin-top:8px;color:#64748b;font-size:14px}
+.form{margin:0 48px 40px;background:#fff;border-radius:20px;padding:28px;display:flex;gap:16px;align-items:center;border:1px solid #e2e8f0}
+.form input[type=text]{flex:1;height:48px;border:1px solid #cbd5e1;border-radius:12px;padding:0 16px;font-size:15px}
+.form select{height:48px;border:1px solid #cbd5e1;border-radius:12px;padding:0 12px;font-size:15px;background:#fff}
+.form label{display:flex;gap:8px;align-items:center;font-size:14px;color:#334155}
+.btn{background:#2563eb;color:#fff;border:0;border-radius:12px;height:48px;padding:0 28px;font-size:16px;font-weight:600}
+video{display:block;margin:0 48px 40px;width:480px;height:270px;border-radius:20px;border:4px solid #2563eb;object-fit:cover}
+footer{background:#0f172a;color:#94a3b8;padding:28px 48px;font-size:14px}
+</style></head><body>
+<header><div class="logo">ACME Studio</div><nav><a>Products</a><a>Pricing</a><a>Docs</a><a>Contact</a></nav><button class="cta">Get started</button></header>
+<section class="hero"><h1>Build interfaces people love</h1><p>Design, preview and ship beautiful apps — all in one place.</p></section>
+<section class="grid">
+  <div class="card"><img src="card1.png"><div class="b"><h3>Fast by design</h3><p>Everything loads instantly and feels smooth.</p></div></div>
+  <div class="card"><img src="card2.png"><div class="b"><h3>Made for teams</h3><p>Share, comment and collaborate in real time.</p></div></div>
+  <div class="card"><div class="b"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#2563eb"/><path d="M14 25l7 7 14-15" stroke="#fff" stroke-width="4" fill="none"/></svg><h3 style="margin-top:14px">Trusted</h3><p>Used by thousands of creators worldwide every day.</p></div></div>
+</section>
+<section class="form"><input type="text" placeholder="Your email address"><select><option>Starter</option><option>Pro</option><option>Team</option></select><label><input type="checkbox" checked> Subscribe</label><button class="btn">Join now</button></section>
+<video src="promo.webm" autoplay loop muted></video>
+<footer>© 2026 Acme Studio. All rights reserved.</footer>
+</body></html>

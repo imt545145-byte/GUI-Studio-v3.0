@@ -1,0 +1,18 @@
+import tkinter as tk
+from tkinter import ttk
+root = tk.Tk()
+root.title("Notes")
+root.geometry("460x330")
+root.configure(bg="#eef2f7")
+title = tk.Label(root, text="My Notes", font=("Arial", 18, "bold"), bg="#eef2f7")
+title.place(x=20, y=14, width=200, height=34)
+entry = tk.Entry(root)
+entry.place(x=20, y=60, width=300, height=30)
+add = tk.Button(root, text="Add note", bg="#2563eb", fg="white")
+add.place(x=330, y=60, width=110, height=30)
+lst = tk.Listbox(root)
+lst.place(x=20, y=104, width=420, height=150)
+combo = ttk.Combobox(root, values=["All", "Work", "Home"])
+combo.place(x=20, y=270, width=140, height=28)
+chk = tk.Checkbutton(root, text="Show done")
+chk.place(x=180, y=270)

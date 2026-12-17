@@ -9,13 +9,12 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QTextBrowser,
                                QLineEdit, QPushButton, QComboBox, QCheckBox)
 
+GEMMA_BASE = "http://localhost:11434/v1"
+GEMMA_MODEL = "gemma4"
 PROVIDERS = {
-    "Nova Auto (مدمج)": {"base": None, "model": "", "key": ""},
-    "Local actions": {"base": None, "model": "", "key": ""},
-    "Local Ollama": {"base": "http://localhost:11434/v1", "model": "qwen3", "key": "ollama"},
-    "OpenRouter Free": {"base": "https://openrouter.ai/api/v1", "model": "openrouter/free", "key": "OPENROUTER_API_KEY"},
-    "Groq": {"base": "https://api.groq.com/openai/v1", "model": "llama-3.3-70b-versatile", "key": "GROQ_API_KEY"},
-    "OpenAI-compatible": {"base": "", "model": "", "key": "OPENAI_API_KEY"},
+    "Gemma 4 Auto": {"profile": "auto"},
+    "Gemma 4 Coding": {"profile": "coding"},
+    "Gemma 4 Vision": {"profile": "vision"},
 }
 
 SYSTEM = """You are Nova, the embedded AI assistant inside GUI Studio.
@@ -31,6 +30,17 @@ questions, debugging, architecture, and coding requests. For project changes ret
 Use actions only when the user asks to change the project. Device control, network access,
 and destructive operations remain proposals requiring consent.
 """
+
+CODING_SYSTEM = """You are Nova Coding inside GUI Studio. Prioritize correct JavaScript Script Host code,
+DOM/browser APIs available in the exported runtime, GUI Studio's gui.find API, events, properties,
+HTML/EXE/APK differences, debugging, and safe project action plans. Explain code in Arabic when
+possible. Never invent node names; use project context. Return JSON with reply and safe actions
+when a project mutation is requested."""
+
+VISION_SYSTEM = """You are Nova Vision inside GUI Studio. Inspect the supplied project context and canvas image,
+identify layout, spacing, hierarchy, accessibility, responsive issues, and visual improvements.
+Answer in Arabic when possible. Do not invent nodes. Return JSON with reply and safe actions only
+when the user asks for a project change."""
 
 
 class NovaAssistant(QWidget):
@@ -51,7 +61,7 @@ class NovaAssistant(QWidget):
         self.input = QLineEdit(); self.input.setPlaceholderText("مثال: هلا، أو اجعل زر X يفتح ويغلق SS"); self.input.returnPressed.connect(self.ask); root.addWidget(self.input)
         row = QHBoxLayout()
         self.provider = QComboBox(); self.provider.addItems(list(PROVIDERS)); self.provider.currentTextChanged.connect(self._provider_changed); row.addWidget(self.provider, 1)
-        self.model = QLineEdit(""); self.model.setPlaceholderText("يُختار تلقائيًا"); row.addWidget(self.model, 1); root.addLayout(row)
+        self.model = QLineEdit(GEMMA_MODEL); self.model.setPlaceholderText("Gemma 4 model"); self.model.setReadOnly(True); row.addWidget(self.model, 1); root.addLayout(row)
         row = QHBoxLayout()
         self.include_canvas = QCheckBox("أرسل لقطة اللوحة"); self.include_canvas.setChecked(True); row.addWidget(self.include_canvas)
         ask = QPushButton("إرسال"); ask.setObjectName("primary"); ask.clicked.connect(self.ask); row.addWidget(ask)
@@ -61,10 +71,7 @@ class NovaAssistant(QWidget):
         self._provider_changed(self.provider.currentText())
 
     def _provider_changed(self, name):
-        self.model.setText(PROVIDERS.get(name, {}).get("model", ""))
-        auto = name == "Nova Auto (مدمج)"
-        self.model.setEnabled(not auto)
-        self.model.setPlaceholderText("Nova يختار تلقائيًا" if auto else "model")
+        self.model.setText(os.getenv("NOVA_GEMMA_MODEL", GEMMA_MODEL))
 
     def append(self, who, text):
         safe = html.escape(str(text)).replace("\n", "<br>")
@@ -138,32 +145,21 @@ class NovaAssistant(QWidget):
 
     def remote_chat(self, text):
         selected = self.provider.currentText()
-        if selected == "Local actions": return None
-        if selected == "Nova Auto (مدمج)":
-            candidates = []
-            if os.getenv("OLLAMA_ENABLED") or os.getenv("OLLAMA_HOST"): candidates.append("Local Ollama")
-            if os.getenv("OPENROUTER_API_KEY"): candidates.append("OpenRouter Free")
-            if os.getenv("GROQ_API_KEY"): candidates.append("Groq")
-            if os.getenv("NOVA_AI_API_BASE") and os.getenv("NOVA_AI_API_KEY"): candidates.append("OpenAI-compatible")
-            for name in candidates:
-                result = self._remote_once(name, text)
-                if result: return result
-            return None
         return self._remote_once(selected, text)
 
     def _remote_once(self, provider_name, text):
         cfg = PROVIDERS.get(provider_name, {})
-        base = cfg.get("base") or os.getenv("NOVA_AI_API_BASE") or os.getenv("OPENAI_API_BASE")
-        if provider_name == "Local Ollama": key = os.getenv("OLLAMA_API_KEY", "ollama")
-        else: key = os.getenv(cfg.get("key", "OPENAI_API_KEY")) or os.getenv("NOVA_AI_API_KEY")
-        if provider_name == "OpenAI-compatible" and not os.getenv("NOVA_AI_API_BASE"): return None
+        base = os.getenv("NOVA_GEMMA_API_BASE", GEMMA_BASE)
+        key = os.getenv("NOVA_GEMMA_API_KEY", "ollama")
         if not base or not key: return None
         context = json.dumps(self._context(), ensure_ascii=False)[:50000]
         content = [{"type": "text", "text": f"Project context:\n{context}\n\nUser request:\n{text}"}]
         image = self._image_part()
         if image: content.append({"type": "image_url", "image_url": {"url": image, "detail": "auto"}})
-        payload = {"model": self.model.text().strip() or cfg.get("model"), "temperature": 0.15,
-                   "messages": [{"role": "system", "content": SYSTEM}] + self.history[-8:] + [{"role": "user", "content": content}],
+        profile = cfg.get("profile", "auto")
+        profile_system = CODING_SYSTEM if profile == "coding" else VISION_SYSTEM if profile == "vision" else SYSTEM
+        payload = {"model": self.model.text().strip() or GEMMA_MODEL, "temperature": 0.15,
+                   "messages": [{"role": "system", "content": profile_system}] + self.history[-8:] + [{"role": "user", "content": content}],
                    "response_format": {"type": "json_object"}}
         try:
             req = urllib.request.Request(base.rstrip("/") + "/chat/completions", data=json.dumps(payload).encode(), headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "HTTP-Referer": "https://gui-studio.local"})

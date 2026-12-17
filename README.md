@@ -13,8 +13,9 @@ GUI Studio محرر واجهات Python + PySide6 مفتوح المصدر. يت�
 - أضيفت أزرار Nova AI وSave Component وInsert Component إلى الـ Ribbon.
 - يمكن تفعيل مزود Nova خارجي اختياريًا عبر `NOVA_AI_API_KEY` و`NOVA_AI_API_BASE`؛ الاستوديو لا يتوقف عند غياب المفاتيح ويعود تلقائيًا للمساعد المحلي.
 - Nova يدعم محادثة مستمرة، سياق المشروع، إرسال لقطة اللوحة لنموذج يدعم الرؤية، وخطط أدوات آمنة مثل `set_action` و`set_property` و`create_node` و`add_layout` و`delete_node`.
-- مزودات جاهزة: Ollama محلي، OpenRouter Free، Groq، وأي OpenAI-compatible endpoint. وضع Nova Auto يختار المزود المتاح تلقائيًا، ويرجع للمحادثة المحلية إذا لم توجد خدمة أو مفاتيح.
-- Nova يرد على التحيات والأسئلة العامة عن التطبيق، وليس فقط أوامر التعديل. تخصيصه يتم بسياق المشروع والذاكرة وأمثلة الأفعال والتحقق من الخطط؛ لا يغيّر أوزانه أو يتدرب ذاتيًا أثناء التشغيل.
+- Nova يستخدم عائلة **Gemma 4 فقط** عبر ثلاثة أنماط: Gemma 4 Auto، Gemma 4 Coding للبرمجة وJavaScript، وGemma 4 Vision لتحليل لقطة اللوحة.
+- التشغيل المحلي الافتراضي عبر Ollama: `ollama pull gemma4:e4b` ثم شغّل GUI Studio. غيّر الحجم عبر `NOVA_GEMMA_MODEL` إلى `gemma4:12b` أو `gemma4:31b` حسب ذاكرة الجهاز.
+- Gemma 4 يدعم reasoning وfunction calling والصور والبرمجة. ملف `training/` يحتوي بيانات GUI Studio وخطة LoRA قابلة للمراجعة. لا يتم تدريب الأوزان تلقائيًا أثناء تشغيل التطبيق.
 - `ScreenSharing` يستخدم `getDisplayMedia()` مع طلب صلاحية المستخدم. `RemoteDesktop` صار يملك عميل WebRTC قابلًا للبرمجة عبر `SignalUrl` و`RoomId` و`IceServers`، ويحتاج خادم signaling ومضيفًا يوافق على التحكم.
 
 صمّم واجهتك بالسحب والإفلات ← حوّلها لتطبيق حقيقي: **HTML / EXE / مشروع APK**.

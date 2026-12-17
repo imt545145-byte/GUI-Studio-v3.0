@@ -6,17 +6,17 @@ Nova داخل الاستوديو هو Agent يتحدث مع المستخدم، �
 
 النموذج لا يطوّر أوزانه من نفسه أثناء تشغيل التطبيق. البديل العملي هو ذاكرة مشروع، سجل محادثة، أمثلة أوامر ناجحة، استرجاع من توثيق GUI Studio، وتقييم للخطة قبل التنفيذ.
 
-الوضع الافتراضي الآن هو `Nova Auto (مدمج)`. المستخدم لا يحتاج اختيار مودل. Nova يختبر المزودات المفعلة في البيئة، ثم يستخدم أول مزود متاح، ويرجع إلى المحادثة المحلية إذا لم توجد مفاتيح أو خدمة جاهزة.
+تم توحيد Nova على عائلة Gemma 4. الواجهة تعرض ثلاثة أنماط داخل العائلة نفسها: `Gemma 4 Auto` للمحادثة العامة، `Gemma 4 Coding` للبرمجة وScript Host، و`Gemma 4 Vision` لتحليل لقطة اللوحة. هذه أنماط تعليمات وليست مزودات أو نماذج مختلفة.
 
-## مزودات مناسبة
+## Gemma 4 والتشغيل المحلي
 
-| المزود | الاستخدام | الملاحظات |
+| النمط | الاستخدام | الملاحظات |
 |---|---|---|
-| Ollama + Qwen3 | تشغيل محلي وخصوصية وأدوات | توثيق Ollama يثبت دعم tool calling. يحتاج تنزيل وتشغيل Ollama محليًا. |
-| OpenRouter Free | تجربة نماذج مجانية متعددة من API واحد | حدود الاستخدام تتغير حسب الحساب والنموذج. استخدم معرف النموذج الفعلي من لوحة OpenRouter. |
-| Groq | ردود سريعة ونماذج مفتوحة | النماذج والحدود تتغير. بعض نماذجه تدعم الرؤية. |
-| Gemini API | فهم ورؤية وfunction calling | Google توفر Free tier محدودًا لنماذج معينة، بينما بعض الأدوات والنماذج المتقدمة مدفوعة أو غير متاحة في المجاني. |
-| OpenAI-compatible endpoint | تشغيل LM Studio أو vLLM أو مزود داخلي | يتيح تبديل الخادم والنموذج من الإعدادات دون تغيير محرر GUI Studio. |
+| Gemma 4 Auto | محادثة عامة وفهم المشروع | يستخدم `NOVA_GEMMA_MODEL` عبر endpoint Gemma واحد. |
+| Gemma 4 Coding | JavaScript وdebugging وخطط الأدوات | ملف تعليمات متخصص فوق أوزان Gemma 4 نفسها. |
+| Gemma 4 Vision | تحليل لقطة اللوحة | يحتاج checkpoint Gemma 4 يدعم الصور مثل E4B أو 12B أو 31B. |
+
+الإعداد الافتراضي هو Ollama على `http://localhost:11434/v1` مع `gemma4`. يمكن تغيير النموذج إلى `gemma4:e4b` أو `gemma4:12b` أو `gemma4:31b` عبر `NOVA_GEMMA_MODEL`. يمكن استخدام خادم متوافق مع OpenAI عبر `NOVA_GEMMA_API_BASE` و`NOVA_GEMMA_API_KEY`.
 
 ## أدوات Nova الحالية
 
@@ -27,11 +27,11 @@ Nova داخل الاستوديو هو Agent يتحدث مع المستخدم، �
 - `delete_node`: يقترح حذف عنصر محدد، ويُنفذ فقط عند الضغط على زر الخطة.
 - `inspect_project`: محجوز للتوسعة القادمة لطلبات تحليل المشروع.
 
-المحادثة المحلية ترد على التحيات والأسئلة العامة عن قدرات Nova، وتشرح سياق المشروع بدل إعادة رسالة ثابتة. الردود الأقوى تحتاج مزودًا خارجيًا أو نموذجًا محليًا يعمل عبر Ollama، لأن تطبيق Python لا يستطيع تضمين أوزان نماذج كبيرة مجانية داخله دون توزيع النموذج ومتطلباته.
+Gemma 4 عائلة open-weight من Google DeepMind وتدعم reasoning وfunction calling والصور والبرمجة. أحجامها تتراوح من E2B وE4B للأجهزة الصغيرة إلى 12B و26B و31B للأجهزة الأقوى. الأوزان لا تُضمّن داخل ZIP؛ ينزّلها المستخدم محليًا حسب ذاكرة جهازه.
 
 ## التخصيص بدل التدريب الذاتي
 
-تخصيص Nova يتم عبر تعليمات النظام، قاموس GUI Studio، سياق شجرة المشروع، الذاكرة، أمثلة الأفعال، والتحقق من خطط JSON. إضافة تدريب ذاتي أثناء التشغيل ستسمح للنموذج بتعلم تغييرات غير موثوقة، لذلك تبقى أي ذاكرة أو أمثلة قابلة للمراجعة ولا تغير أوزان النموذج.
+تخصيص Nova يتم عبر تعليمات النظام، قاموس GUI Studio، سياق شجرة المشروع، الذاكرة، أمثلة الأفعال، والتحقق من خطط JSON. أضيف مجلد `training/` فيه بيانات JSONL ومسار LoRA. التدريب الفعلي يحتاج موارد الجهاز ومراجعة البيانات، ولا يغير الأوزان أثناء تشغيل التطبيق.
 
 ## الرؤية والسياق
 
@@ -54,10 +54,10 @@ Nova داخل الاستوديو هو Agent يتحدث مع المستخدم، �
 
 ## المصادر
 
-- Google Gemini API pricing: https://aistudio.google.com/docs/pricing
-- Google function calling: https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/function-calling
-- Ollama tool calling: https://docs.ollama.com/capabilities/tool-calling
-- Ollama vision: https://docs.ollama.com/capabilities/vision
+- Google DeepMind Gemma 4: https://deepmind.google/models/gemma/gemma-4/
+- Gemma 4 documentation: https://gemma.ai/models/gemma-4/
+- Google Gemma repository and fine-tuning examples: https://github.com/google-deepmind/gemma
+- Ollama Gemma 4: https://ollama.com/library/gemma4
 - Web screen capture and permissions: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia
 - RustDesk self-hosting: https://rustdesk.com/docs/en/self-host/
 - OpenRouter free models: https://openrouter.ai/openrouter/free

@@ -16,6 +16,7 @@ GUI Studio محرر واجهات Python + PySide6 مفتوح المصدر. يت�
 - Nova يستخدم عائلة **Gemma 4 فقط** عبر ثلاثة أنماط: Gemma 4 Auto، Gemma 4 Coding للبرمجة وJavaScript، وGemma 4 Vision لتحليل لقطة اللوحة.
 - التشغيل المحلي الافتراضي عبر Ollama: `ollama pull gemma4:e4b` ثم شغّل GUI Studio. غيّر الحجم عبر `NOVA_GEMMA_MODEL` إلى `gemma4:12b` أو `gemma4:31b` حسب ذاكرة الجهاز.
 - Gemma 4 يدعم reasoning وfunction calling والصور والبرمجة. ملف `training/` يحتوي بيانات GUI Studio وخطة LoRA قابلة للمراجعة. لا يتم تدريب الأوزان تلقائيًا أثناء تشغيل التطبيق.
+- لتنزيل نسخة Transformers من Kaggle استخدم `python tools/download_gemma.py` بعد تثبيت `kagglehub`. الأداة تنزل الأوزان خارج GitHub، ثم تحتاج runtime Gemma متوافقًا مع OpenAI API.
 - `ScreenSharing` يستخدم `getDisplayMedia()` مع طلب صلاحية المستخدم. `RemoteDesktop` صار يملك عميل WebRTC قابلًا للبرمجة عبر `SignalUrl` و`RoomId` و`IceServers`، ويحتاج خادم signaling ومضيفًا يوافق على التحكم.
 
 صمّم واجهتك بالسحب والإفلات ← حوّلها لتطبيق حقيقي: **HTML / EXE / مشروع APK**.

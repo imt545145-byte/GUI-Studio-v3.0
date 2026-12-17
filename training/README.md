@@ -37,6 +37,32 @@ ollama pull gemma4:12b
 export NOVA_GEMMA_MODEL=gemma4:12b
 ```
 
+## تنزيل نسخة Transformers من Kaggle
+
+إذا كنت تريد استخدام نسخة Transformers/JAX أو تدريب LoRA، استخدم الأداة الموجودة في `tools/download_gemma.py`:
+
+```bash
+python -m pip install kagglehub
+python tools/download_gemma.py
+```
+
+الأداة تستخدم المعرف:
+
+```text
+google/gemma-4/transformers/gemma-4-12b
+```
+
+التنزيل يحفظ الأوزان في cache الخاصة بـ KaggleHub. هذه الأوزان لا تُضاف إلى GitHub ولا يحمّلها GUI Studio مباشرة. شغّل runtime يدعم Gemma 4 وOpenAI-compatible API، ثم اربط Nova به:
+
+```bash
+export NOVA_GEMMA_API_BASE=http://localhost:8000/v1
+export NOVA_GEMMA_API_KEY=local
+export NOVA_GEMMA_MODEL=gemma-4-12b
+python3 main.py
+```
+
+يتطلب KaggleHub صلاحية وصول إلى Kaggle إذا طلبها الحساب. تنزيل النموذج وتشغيله يحتاج مساحة وذاكرة مناسبة؛ نسخة 12B ليست مناسبة لكل جهاز.
+
 التطبيق يستخدم `http://localhost:11434/v1` افتراضيًا. يمكن تغيير endpoint عبر `NOVA_GEMMA_API_BASE`، والمفتاح عبر `NOVA_GEMMA_API_KEY` عند استخدام خادم Gemma متوافق مع OpenAI.
 
 ## مصادر رسمية

@@ -588,6 +588,29 @@ class GUIStudio(QMainWindow):
                 if node and node.cls != "ScreenGui":
                     if not changed: self.checkpoint(always=True); changed = True
                     node.detach()
+            elif tool_name == "set_script":
+                source = str(args.get("source", ""))
+                if not source.strip():
+                    self.nova.append("Nova", "خطة السكربت فارغة، لذلك لم أنفذها.")
+                    continue
+                target = self.project.find(str(args.get("target", ""))) if args.get("target") else self.selected_node()
+                if not target:
+                    self.nova.append("Nova", "لم أجد العنصر الذي سيحمل Script Host.")
+                    continue
+                script = next((c for c in target.children if c.cls == "LocalScript"), None)
+                if not script:
+                    if not target.can_contain("LocalScript"):
+                        self.nova.append("Nova", f"العنصر {target.name} لا يقبل Script Host.")
+                        continue
+                    if not changed: self.checkpoint(always=True); changed = True
+                    script = self.project.new_node("LocalScript")
+                    script.name = self.project.unique_name(f"{target.name} Script")
+                    target.add(script)
+                else:
+                    if not changed: self.checkpoint(always=True); changed = True
+                script.props["Language"] = "JavaScript"
+                script.props["Source"] = source
+                script.props["Enabled"] = bool(args.get("enabled", True))
         if changed:
             self.reload_all(select=self.selected_node()); self.output.log(f"Nova نفّذ {len(actions)} إجراء/إجراءات مع إمكانية التراجع.", "ok")
 
